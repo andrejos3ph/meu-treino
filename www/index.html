@@ -285,7 +285,7 @@ const AREAS = [
 ];
 
 
-const CARDIO_POS = "15 min de bike, elíptico ou esteira inclinada no final (+5 min a cada 2 semanas, até 25).";
+const CARDIO_POS = "15 min de bike, elíptico ou esteira inclinada no final (15 min nas semanas 1–2, depois 20 min).";
 const PHASES = [
  { key:"f1", label:"Fase 1: Upper/Lower", note:"<strong>Fase atual.</strong> Musculação 4 dias e um dia só de cardio. Pernas na segunda e na quinta, com 2 dias de intervalo entre elas.",
    days:[
@@ -307,7 +307,7 @@ const PHASES = [
    { d:"Ter", n:"Push", color:"--blue", note:"Empurrar: peito, ombros e tríceps.", cardio:CARDIO_POS,
      ex:[["supino",3,"8–12","90 s"],["supinoinc",3,"10–12","90 s"],["desenv",3,"10–12","90 s"],["elevlat",3,"12–15","60 s"],["triceps",3,"12–15","60 s"]]},
    { d:"Qua", n:"Pull", color:"--yellow", note:"Puxar: costas, bíceps e posterior de ombro.", cardio:CARDIO_POS,
-     ex:[["puxada",3,"8–12","90 s"],["serrote",3,"10–12 cada lado","60–90 s"],["remadabaixa",3,"10–12","90 s"],["crucinv",2,"15","60 s"],["rosca",2,"12–15","60 s"],["martelo",2,"12","60 s"]]},
+     ex:[["puxada",3,"8–12","90 s"],["serrote",3,"10–12 cada lado","60–90 s"],["remadabaixa",3,"10–12","90 s"],["crucinv",2,"15","60 s"],["rosca",2,"12–15","60 s"],["martelo",2,"12","60 s"],["abdmaq",3,"12–15","45 s"]]},
    { d:"Qui", n:"Legs", color:"--green", note:"Inferiores com foco em posterior de coxa e glúteos.", cardio:CARDIO_POS,
      ex:[["terra",3,"8–12","90 s"],["stepup",3,"10 cada perna","90 s"],["extensora",3,"12–15","60 s"],["mesaflex",3,"12–15","60 s"],["abdutora",2,"15","60 s"],["pantsent",3,"15","60 s"]]},
    { d:"Sex", n:"Upper", color:"--purple", note:"Superiores completo, com volume moderado.", cardio:CARDIO_POS,
@@ -446,7 +446,7 @@ function missedWeeks(){ const c=cur(); if(!c.start) return 0; const w=weekNum();
   for(let k=0;k<w-1;k++){ const a=addDays(c.start,k*7), b=addDays(c.start,k*7+7); if(!Object.keys(S.done).some(d=>d>=a&&d<b)&&!Object.keys(S.logs).some(d=>d>=a&&d<b&&Object.values(S.logs[d]).some(arr=>arr.some(x=>x.d)))) miss++; }
   return miss; }
 function evalDates(){ const c=cur(); if(!c.start) return null; const m=missedWeeks(); return {min:addDays(c.start,(8+m)*7),max:addDays(c.start,(12+m)*7),miss:m}; }
-function cardioMin(){ const w=weekNum(); if(S.phase==="f2") return [25,0]; if(w<=2) return [15,30]; if(w<=4) return [20,35]; if(w<=6) return [25,40]; return [25,45]; }
+function cardioMin(){ const w=weekNum(); if(S.phase==="f2") return [20,0]; if(w<=2) return [15,30]; if(w<=4) return [20,35]; if(w<=6) return [20,40]; return [20,45]; }
 const phase=()=>PHASES.find(p=>p.key===S.phase)||PHASES[0];
 let tab="plano", day=(()=>{const w=new Date().getDay();return (w>=1&&w<=5)?w-1:0})();
 const curDay=()=>phase().days[day];
@@ -742,7 +742,7 @@ function renderFases(){
     <tr><th>Datas das fases</th><td>Cada semana inteira perdida empurra a avaliação em uma semana.</td></tr></table></details>
    <details><summary>Cardio e regras</summary><table>
     <tr><th>Semanas 1–2</th><td>15 min após a musculação; 30 min na quarta</td></tr><tr><th>Semanas 3–4</th><td>20 min; 35 min na quarta</td></tr>
-    <tr><th>Semanas 5–6</th><td>25 min; 40 min na quarta</td></tr><tr><th>Semana 7 em diante</th><td>25 min; 45 min na quarta</td></tr>
+    <tr><th>Semanas 5–6</th><td>20 min; 40 min na quarta</td></tr><tr><th>Semana 7 em diante</th><td>20 min; 45 min na quarta</td></tr>
     <tr><th>Progressão</th><td>Fez todas as séries no topo da faixa com boa técnica? Aumente 2 a 10% na carga.</td></tr>
     <tr><th>Pare se sentir</th><td>Dor no peito, falta de ar desproporcional, tontura ou dor articular aguda.</td></tr></table></details>
    <details><summary>Backup dos meus dados</summary><div style="padding:10px 0 14px;display:flex;flex-direction:column;gap:10px">
